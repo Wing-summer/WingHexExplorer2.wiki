@@ -17,9 +17,8 @@ jobs:
       - name: Encode Chinese paths
         run: python encode_paths.py
 
-      
       - uses: Andrew-Chen-Wang/github-wiki-action@v4
         with:
-          token: ${{ secrets.GIGANTIC_MEGA_PROJECT_GITHUB_TOKEN }}
+          token: ${{ secrets.WIKI_TOKEN }}
           repository: Wing-summer/WingHexExplorer2
           path: .
