@@ -36,6 +36,10 @@ def replace_image_paths(markdown_file):
             local_path = match.group(1)
             alt_text = ""  # No alt text in <img> tag directly
 
+        # Skip replacement if the URL starts with 'http'
+        if local_path.startswith("http"):
+            return match.group(0)  # Return the original match if it's a URL
+
         # Construct GitHub URL
         github_url = f"https://raw.githubusercontent.com/{username}/{repo}/{branch}/{local_path}"
 
